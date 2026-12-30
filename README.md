@@ -39,7 +39,7 @@ Search the project for `EDIT ME` to find every placeholder:
 - Testimonials — placeholders; replace with real client quotes (with permission)
 - Blog posts — sample articles in `lib/data.ts`; edit or add your own
 - Domain for SEO/Open Graph — `metadataBase` in `app/layout.tsx`
-- Enquiry delivery — `app/api/enquiry/route.ts` currently validates and logs enquiries server-side; wire your email/CRM provider where marked `EDIT ME / TODO`, using secrets from `.env.local` (see `.env.example`)
+- Enquiry notifications — copy `.env.example` to `.env.local` and add your keys: email via Resend (`RESEND_API_KEY`, `ENQUIRY_NOTIFY_EMAIL`) and/or WhatsApp via Meta Cloud API (`WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_NOTIFY_NUMBER`). At least one channel is required in production; without one the form returns an error instead of silently dropping bookings. See `lib/notify.ts`.
 
 ## Project structure
 
