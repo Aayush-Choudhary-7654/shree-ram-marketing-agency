@@ -42,9 +42,8 @@ async function sendEmail(e: Enquiry): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.ENQUIRY_NOTIFY_EMAIL;
   if (!apiKey || !to) return false;
-  const from =
-    process.env.ENQUIRY_FROM_EMAIL ??
-    "Shree Ram Marketing Agency <onboarding@resend.dev>";
+  const from = process.env.ENQUIRY_FROM_EMAIL;
+  if (!from) return false;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -123,7 +122,11 @@ export async function notifyEnquiry(e: Enquiry): Promise<NotifyResult> {
     [
       "email",
       () => sendEmail(e),
-      Boolean(process.env.RESEND_API_KEY && process.env.ENQUIRY_NOTIFY_EMAIL),
+      Boolean(
+        process.env.RESEND_API_KEY &&
+          process.env.ENQUIRY_NOTIFY_EMAIL &&
+          process.env.ENQUIRY_FROM_EMAIL,
+      ),
     ],
     [
       "whatsapp",
