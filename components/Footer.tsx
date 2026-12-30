@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { navLinks, services, site } from "@/lib/data";
 
 export default function Footer() {
@@ -6,10 +7,19 @@ export default function Footer() {
     <footer className="bg-ink text-paper">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
-          <p className="font-display text-3xl uppercase leading-none">
-            Shree Ram
-            <span className="block text-lg text-flame">Marketing Agency</span>
-          </p>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/images/logo.svg"
+              alt="Shree Ram Marketing Agency logo"
+              width={56}
+              height={56}
+              className="h-14 w-14 rounded-full border-[3px] border-flame object-cover"
+            />
+            <p className="font-display text-3xl uppercase leading-none">
+              Shree Ram
+              <span className="block text-lg text-flame">Marketing Agency</span>
+            </p>
+          </div>
           <p className="mt-4 leading-relaxed text-paper/70">
             Bold creative, sharp strategy and marketing that turns attention
             into customers for small businesses, startups and established

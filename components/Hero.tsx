@@ -43,15 +43,25 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="rotate-2 border-4 border-ink bg-cream p-3 shadow-hard">
-            <Image
-              src="/images/hero-poster.svg"
-              alt="Bold orange and charcoal poster artwork representing creative brand growth"
-              width={800}
-              height={1000}
-              priority
-              className="h-auto w-full"
-            />
+          {/* Agency logo, colour-blended with the site palette:
+              paper/cream ground, flame + signal accents, ink frame. */}
+          <div className="rotate-2 border-4 border-ink bg-gradient-to-br from-cream via-paper to-signal/60 p-5 shadow-hard sm:p-7">
+            <div className="rounded-full bg-gradient-to-br from-flame via-signal to-flame-dark p-2 shadow-hard-sm">
+              <Image
+                src="/images/logo.svg"
+                alt="Shree Ram Marketing Agency logo"
+                width={800}
+                height={800}
+                priority
+                className="h-auto w-full rounded-full border-4 border-ink object-cover"
+              />
+            </div>
+            <p className="mt-5 text-center font-display text-2xl uppercase tracking-wide text-ink">
+              Shree Ram <span className="text-flame-dark">Marketing</span>
+            </p>
+            <p className="mt-1 text-center text-[11px] font-extrabold uppercase tracking-[0.3em] text-ink/60">
+              Creative • Bold • Trusted
+            </p>
           </div>
           <p className="absolute -bottom-5 -left-2 -rotate-3 border-[3px] border-ink bg-ink px-4 py-2 font-display text-lg uppercase text-signal shadow-hard-flame sm:-left-6">
             Make them stop scrolling
