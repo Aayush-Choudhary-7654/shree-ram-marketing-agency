@@ -13,19 +13,19 @@
 
 export const site = {
   name: "Shree Ram Marketing Agency",
-  shortName: "Shree Ram",
+  shortName: "SRM Agency",
   tagline: "We turn creative ideas into brand growth.",
   description:
     "Shree Ram Marketing Agency helps small businesses, startups and established brands grow with bold social media, content, branding and advertising.",
   // EDIT ME: your real contact details
-  email: "hello@example.com", // EDIT ME
-  phone: "+91 00000 00000", // EDIT ME
-  location: "Your City, India", // EDIT ME
+  email: "ShreeRamMarketing@gmail.com", // EDIT ME
+  phone: "+91 9165311055", // EDIT ME
+  location: "Durg/Bhilai, India", // EDIT ME
   socials: [
-    { label: "Instagram", href: "https://instagram.com/" }, // EDIT ME: your handle
+    { label: "Instagram", href: "https://www.instagram.com/srm_mediaworks?lqvp=NGpvNHVoZHpxNTd3&utm_source=qr" }, // EDIT ME: your handle
     { label: "LinkedIn", href: "https://linkedin.com/" }, // EDIT ME
     { label: "YouTube", href: "https://youtube.com/" }, // EDIT ME
-    { label: "WhatsApp", href: "https://wa.me/910000000000" }, // EDIT ME: your number
+    { label: "WhatsApp", href: "https://wa.me/919165311055" }, // EDIT ME: your number
   ],
 };
 
