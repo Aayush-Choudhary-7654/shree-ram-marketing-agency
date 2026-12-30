@@ -24,7 +24,10 @@ export default function EnquiryForm() {
     setStatus("sending");
     setMessage("");
 
-    const form = new FormData(event.currentTarget);
+    // Capture the form element now: React nulls event.currentTarget
+    // after the handler returns, so reading it after `await` crashes.
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = {
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
@@ -52,7 +55,7 @@ export default function EnquiryForm() {
       setMessage(
         "Enquiry received. We'll get back to you shortly — thank you for reaching out.",
       );
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (err) {
       setStatus("error");
       setMessage(
