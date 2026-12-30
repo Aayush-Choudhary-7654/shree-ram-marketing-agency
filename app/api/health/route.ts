@@ -17,6 +17,11 @@ export async function GET() {
         present("RESEND_API_KEY") &&
         present("ENQUIRY_NOTIFY_EMAIL") &&
         present("ENQUIRY_FROM_EMAIL"),
+      // Domains only (never full addresses or keys) to spot typos.
+      notifyEmailDomain:
+        process.env.ENQUIRY_NOTIFY_EMAIL?.split("@")[1] ?? null,
+      fromEmailDomain:
+        process.env.ENQUIRY_FROM_EMAIL?.match(/@([\w.-]+)/)?.[1] ?? null,
       variables: {
         RESEND_API_KEY: present("RESEND_API_KEY"),
         ENQUIRY_NOTIFY_EMAIL: present("ENQUIRY_NOTIFY_EMAIL"),

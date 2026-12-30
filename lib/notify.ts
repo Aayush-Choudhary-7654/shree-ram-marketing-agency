@@ -59,7 +59,12 @@ async function sendEmail(e: Enquiry): Promise<boolean> {
     }),
   });
   if (!res.ok) {
-    console.error("[enquiry] Resend email failed", res.status);
+    // Log Resend's error message server-side (contains no secrets).
+    console.error(
+      "[enquiry] Resend email failed",
+      res.status,
+      await res.text().catch(() => ""),
+    );
     return false;
   }
   return true;
