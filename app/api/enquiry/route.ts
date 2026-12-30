@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { notifyEnquiry } from "@/lib/notify";
 
 /**
  * POST /api/enquiry — consultation enquiry endpoint.
@@ -14,10 +15,10 @@ import { z } from "zod";
  *  - Generic error messages — no stack traces or internals leaked
  *  - No user input is ever rendered as HTML (no dangerouslySetInnerHTML)
  *
- * EDIT ME / TODO: enquiries are currently validated and logged server-side
- * only. To receive them by email/CRM, add your provider call where marked
- * below, reading keys from environment variables (see .env.example).
- * Never put API keys in client-side code.
+ * Notifications: email via Resend and/or WhatsApp via Meta's WhatsApp
+ * Cloud API, configured in .env.local / your host's env settings
+ * (see .env.example and lib/notify.ts). Never put API keys in
+ * client-side code.
  */
 
 // Keep this route dynamic and on the Node runtime (rate-limit Map lives here).
@@ -156,20 +157,41 @@ export async function POST(request: NextRequest) {
       return json({ ok: true });
     }
 
-    // 7) Handle the enquiry.
-    // EDIT ME / TODO: send email / push to CRM here using env-var secrets,
-    // e.g. Resend, Postmark, or a webhook. Until then we log server-side
-    // only (visible in your hosting provider's function logs). Do not log
-    // more personal data than you need, and set a log-retention policy.
-    console.info("[enquiry] new consultation request", {
-      name: enquiry.name,
-      email: enquiry.email,
-      phone: enquiry.phone || undefined,
+    // 7) Notify the agency by email and/or WhatsApp (lib/notify.ts).
+    const notify = await notifyEnquiry(enquiry);
+    console.info("[enquiry] consultation request", {
       service: enquiry.service,
-      messageLength: enquiry.message.length,
+      configured: notify.configured,
+      delivered: notify.delivered,
+      failed: notify.failed,
       receivedAt: new Date().toISOString(),
     });
 
+    if (notify.configured.length === 0) {
+      // Nothing is wired up yet. In development, accept + log so the form
+      // can be tested; in production, fail loudly instead of silently
+      // dropping a real customer's enquiry.
+      if (process.env.NODE_ENV === "production") {
+        return json(
+          {
+            error:
+              "Online booking is not set up yet. Please contact us directly.",
+          },
+          503,
+        );
+      }
+      console.warn(
+        "[enquiry] DEV ONLY: no notification channel configured — " +
+          "copy .env.example to .env.local and add your email/WhatsApp keys.",
+      );
+      return json({ ok: true, dev: true });
+    }
+    if (notify.delivered.length === 0) {
+      return json(
+        { error: "We could not send your enquiry. Please try again." },
+        502,
+      );
+    }
     return json({ ok: true });
   } catch {
     // Generic failure — never leak internals to the client.
