@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { navLinks, site } from "@/lib/data";
 
 export default function Navbar() {
@@ -10,9 +11,14 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b-4 border-ink bg-paper">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a href="#home" className="flex items-center gap-3" aria-label={`${site.name} — home`}>
-          <span className="grid h-11 w-11 shrink-0 place-items-center border-[3px] border-ink bg-flame font-display text-xl text-ink shadow-hard-sm">
-            SR
-          </span>
+          <Image
+            src="/images/logo.svg"
+            alt="Shree Ram Marketing Agency logo"
+            width={48}
+            height={48}
+            priority
+            className="h-12 w-12 shrink-0 rounded-full border-[3px] border-ink object-cover shadow-hard-sm"
+          />
           <span className="leading-none">
             <span className="block font-display text-lg uppercase tracking-wide sm:text-xl">
               Shree Ram
