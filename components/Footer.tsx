@@ -60,17 +60,14 @@ export default function Footer() {
               <a href={`mailto:${site.email}`} className="hover:text-flame">
                 {site.email}
               </a>{" "}
-              <span className="text-xs uppercase text-paper/50">(EDIT ME)</span>
             </li>
             <li>
               <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-flame">
                 {site.phone}
               </a>{" "}
-              <span className="text-xs uppercase text-paper/50">(EDIT ME)</span>
             </li>
             <li>
               {site.location}{" "}
-              <span className="text-xs uppercase text-paper/50">(EDIT ME)</span>
             </li>
           </ul>
           <ul className="mt-5 flex flex-wrap gap-2">
@@ -87,9 +84,6 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-paper/50">
-            Social links are placeholders — EDIT ME in lib/data.ts.
-          </p>
         </div>
       </div>
 
