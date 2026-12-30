@@ -18,13 +18,13 @@ export const site = {
   description:
     "Shree Ram Marketing Agency helps small businesses, startups and established brands grow with bold social media, content, branding and advertising.",
   // EDIT ME: your real contact details
-  email: "ShreeRamMarketing@gmail.com", // EDIT ME
+  email: "shreerammarketing.support@gmail.com", // EDIT ME
   phone: "+91 9165311055", // EDIT ME
   location: "Durg/Bhilai, India", // EDIT ME
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/srm_mediaworks?lqvp=NGpvNHVoZHpxNTd3&utm_source=qr" }, // EDIT ME: your handle
     { label: "LinkedIn", href: "https://linkedin.com/" }, // EDIT ME
-    { label: "YouTube", href: "https://youtube.com/" }, // EDIT ME
+    { label: "YouTube", href: "https://youtube.com/@srmagency-r8d?si=LJ9EPQSGZ5J6M1Z1" }, // EDIT ME
     { label: "WhatsApp", href: "https://wa.me/919165311055" }, // EDIT ME: your number
   ],
 };
